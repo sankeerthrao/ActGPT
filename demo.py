@@ -1,3 +1,40 @@
+"""
+DEPRECATED: This is the original ActGPT prototype.
+
+This file uses the deprecated OpenAI Completion API (text-davinci-003) and
+raw exec() for code execution, which is insecure.
+
+Please use the new ActGPT v2.0 instead:
+
+    # Install
+    pip install -e .
+
+    # Interactive mode
+    actgpt run
+
+    # Single instruction
+    actgpt execute "Go to google.com and search for AI news"
+
+    # Python API
+    from actgpt import ActGPTAgent, Settings
+    agent = ActGPTAgent(Settings(openai_api_key="sk-..."))
+    agent.execute("Go to google.com")
+
+See README.md for full documentation.
+"""
+
+import warnings
+
+warnings.warn(
+    "demo.py is deprecated. Use the new 'actgpt' CLI or Python API instead. "
+    "See README.md for migration instructions.",
+    DeprecationWarning,
+    stacklevel=1,
+)
+
+# Original code preserved below for reference only.
+# DO NOT USE IN PRODUCTION — it has known security vulnerabilities (raw exec).
+
 import time
 import os
 import openai
@@ -122,7 +159,7 @@ def get_prompt_selenium(instruction, code=False):
     prompt = f"""
 You have an instance `env` with the following methods:
 - `env.driver.find_elements(by='id', value=None)` which finds and returns list of WebElement. The arguement `by` is a string that specifies the locator strategy. The arguement `value` is a string that specifies the locator value. `by` is usually `xpath` and `value` is the xpath of the element.
-- `env.find_nearest(e, xpath)` can only be used to locate an element that matches the xpath near element e. 
+- `env.find_nearest(e, xpath)` can only be used to locate an element that matches the xpath near element e.
 - `env.send_keys(text)` is only used to type in string `text`. string ENTER is Keys.ENTER
 - `env.get(url)` goes to url.
 - `env.get_openai_response(text)` that ask AI about a string `text`.
