@@ -1,3 +1,33 @@
-OPENAI_API_KEY: api_key
-executable_path: /path/to/chromedriver
-user_data_dir: /path/to/user_data
+# ActGPT Configuration
+# See https://github.com/sankeerthrao/ActGPT for full documentation.
+
+# --- API Settings ---
+openai_api_key: "sk-your-key-here"
+model: "gpt-4o-mini"
+temperature: 0.0
+max_tokens: 2048
+
+# --- Browser Settings ---
+browser: "chrome"
+headless: false
+user_data_dir: "user_data"
+page_load_timeout: 30
+implicit_wait: 3.0
+window_width: 1920
+window_height: 1080
+
+# --- Safety ---
+safety_level: "moderate"
+max_actions_per_session: 100
+blocked_domains: []
+enable_screenshots: true
+
+# --- Cost ---
+cost_limit_usd: 10.0
+
+# --- Logging ---
+log_level: "INFO"
+
+# --- History ---
+history_dir: ".actgpt_history"
+max_history_entries: 1000

@@ -1,0 +1,95 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "actgpt"
+version = "2.0.0"
+description = "AI-powered browser automation agent — tell it what to do, and it does it."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Yihui He"},
+    {name = "sankeerthrao"},
+]
+keywords = ["ai", "browser-automation", "gpt", "selenium", "agent", "openai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+]
+dependencies = [
+    "openai>=1.0.0",
+    "selenium>=4.15.0",
+    "click>=8.1.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "rich>=13.0.0",
+    "tenacity>=8.2.0",
+    "Pillow>=10.0.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.1.0",
+    "tiktoken>=0.5.0",
+    "structlog>=23.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-mock>=3.11.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "pre-commit>=3.4.0",
+]
+
+[project.scripts]
+actgpt = "actgpt.cli.main:cli"
+
+[project.urls]
+Homepage = "https://github.com/sankeerthrao/ActGPT"
+Repository = "https://github.com/sankeerthrao/ActGPT"
+Issues = "https://github.com/sankeerthrao/ActGPT/issues"
+
+[tool.setuptools.packages.find]
+include = ["actgpt*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short --strict-markers"
+markers = [
+    "unit: Unit tests (no browser required)",
+    "integration: Integration tests (browser required)",
+    "slow: Slow tests",
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+
+[tool.coverage.run]
+source = ["actgpt"]
+omit = ["tests/*", "actgpt/cli/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
